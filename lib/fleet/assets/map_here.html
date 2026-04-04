@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>HERE Map</title>
+  <style>
+    body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+    #mapContainer { width: 100%; height: 100%; background: #e8e8e8; }
+    #status { position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.6); color: #fff; padding: 4px 12px;
+      border-radius: 12px; font-size: 12px; font-family: sans-serif;
+      pointer-events: none; display: none; }
+  </style>
+</head>
+<body>
+<div id="mapContainer"></div>
+<div id="status"></div>
+
+<script>
+  var map = null;
+  var platform = null;
+  var hereApiKey = '';
+  var markers = [];
+  var markerGroup = null;
+  var routeGroup = null;
+
+  function showStatus(msg) {
+    var s = document.getElementById('status');
+    s.style.display = 'block';
+    s.textContent = msg;
+    setTimeout(function() { s.style.display = 'none'; }, 3000);
+  }
+
+  function initMap(apiKey) {
+    if (map) return;
+    if (!apiKey) { showStatus('HERE API key chưa cấu hình'); return; }
+
+    var script = document.createElement('script');
+    script.src = 'https://js.api.here.com/v3/3.1/mapsjs-core.js';
+    script.onload = function() {
+      var s2 = document.createElement('script');
+      s2.src = 'https://js.api.here.com/v3/3.1/mapsjs-service.js';
+      s2.onload = function() {
+        var s3 = document.createElement('script');
+        s3.src = 'https://js.api.here.com/v3/3.1/mapsjs-ui.js';
+        s3.onload = function() {
+          var s4 = document.createElement('script');
+          s4.src = 'https://js.api.here.com/v3/3.1/mapsjs-mapevents.js';
+          s4.onload = function() { _createMap(apiKey); };
+          document.head.appendChild(s4);
+        };
+        document.head.appendChild(s3);
+      };
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(script);
+
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://js.api.here.com/v3/3.1/mapsjs-ui.css';
+    document.head.appendChild(css);
+  }
+
+  function _createMap(apiKey) {
+    try {
+      platform = new H.service.Platform({ apikey: apiKey });
+      var layers = platform.createDefaultLayers();
+      map = new H.Map(
+        document.getElementById('mapContainer'),
+        layers.vector.normal.map,
+        { zoom: 12, center: { lat: 10.7769, lng: 106.7009 } }
+      );
+      var ui = H.ui.UI.createDefault(map, layers);
+      var events = new H.mapevents.MapEvents(map);
+      new H.mapevents.Behavior(events);
+      markerGroup = new H.map.Group();
+      routeGroup = new H.map.Group();
+      map.addObject(markerGroup);
+      map.addObject(routeGroup);
+      window.addEventListener('resize', function() { map.getViewPort().resize(); });
+      showStatus('Bản đồ đã sẵn sàng');
+    } catch(e) {
+      showStatus('Lỗi khởi tạo bản đồ: ' + e.message);
+    }
+  }
+
+  function handlePayload(data) {
+    if (!data) return;
+    if (data.hereApiKey && !map) {
+      hereApiKey = data.hereApiKey;
+      initMap(hereApiKey);
+    }
+    if (!map) return;
+
+    // Clear old markers
+    markerGroup.removeAll();
+
+    var pts = data.markers || [];
+    if (pts.length === 0) return;
+
+    pts.forEach(function(m) {
+      var icon = new H.map.Icon(
+        '<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="12" cy="12" r="10" fill="' + (m.color || '#1976D2') + '" stroke="#fff" stroke-width="2"/>' +
+        '</svg>',
+        { size: { w: 24, h: 24 } }
+      );
+      var marker = new H.map.Marker({ lat: m.lat, lng: m.lng }, { icon: icon });
+      if (m.label) marker.setData(m.label);
+      markerGroup.addObject(marker);
+    });
+
+    // Fit map to markers
+    if (pts.length > 0) {
+      map.getViewModel().setLookAtData({ bounds: markerGroup.getBoundingBox() }, true);
+    }
+  }
+
+  window.addEventListener('message', function(event) {
+    try {
+      var data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+      handlePayload(data);
+    } catch(e) {}
+  });
+</script>
+</body>
+</html>

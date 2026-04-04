@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "36781255636",
+    "project_id": "wmspro-7ef0c",
+    "storage_bucket": "wmspro-7ef0c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:36781255636:android:eeca3ddba3ac3cdc2d0441",
+        "android_client_info": {
+          "package_name": "com.example.wms_pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "36781255636-929cl9r63ud53vc7gnpjd572burjvooo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuz9_La1UdDWtIGtxh9AqavUhczp3hLm4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "36781255636-929cl9r63ud53vc7gnpjd572burjvooo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "36781255636-m36fjl2bokd94mnaounh45ch4a5cggob.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.wmsPro"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:36781255636:android:e70e3b435e9dd2342d0441",
+        "android_client_info": {
+          "package_name": "wms.pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "36781255636-f2ts8r0ri1rp15ctcj2r9chsj2vnlsqc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "wms.pro",
+            "certificate_hash": "98c302c63de4067c40b7ef99d263e28d52a306f4"
+          }
+        },
+        {
+          "client_id": "36781255636-929cl9r63ud53vc7gnpjd572burjvooo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuz9_La1UdDWtIGtxh9AqavUhczp3hLm4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "36781255636-929cl9r63ud53vc7gnpjd572burjvooo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "36781255636-m36fjl2bokd94mnaounh45ch4a5cggob.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.wmsPro"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

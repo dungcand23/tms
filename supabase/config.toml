@@ -1,0 +1,23 @@
+[functions.fb_me]
+verify_jwt = false
+
+[functions.fb_sync]
+verify_jwt = false
+
+[functions.fb_transport_upsert]
+verify_jwt = false
+
+[functions.fb_attach_create]
+verify_jwt = false
+
+[functions.fb_attach_sign_upload]
+verify_jwt = false
+
+[functions.fb_attach_finalize]
+verify_jwt = false
+
+[functions.fb_attach_sign_download]
+verify_jwt = false
+
+[functions.fb_attach_delete]
+verify_jwt = false
